@@ -183,10 +183,13 @@ const steps = [
       </div>
       <div class="faq-list">
         {
-          t.faq.map(({ q, a }, i) => (
+          t.faq.map(({ q, a, preview }, i) => (
             <details class="faq-item doodle-border" open={i === 0}>
               <summary><h3>{q}</h3><span class="faq-toggle" aria-hidden="true">+</span></summary>
               <p>{a}</p>
+              {preview && (
+                <p>{preview.before}<a href="https://cloudbrowser.tv/browser-sandbox">{preview.link}</a>{preview.after}</p>
+              )}
             </details>
           ))
         }
