@@ -91,7 +91,7 @@ export interface Strings {
   s3Desc: string;
   faqH2: string;
   faqP: string;
-  faq: ReadonlyArray<{ q: string; a: string }>;
+  faq: ReadonlyArray<{ q: string; a: string; preview?: { before: string; link: string; after: string } }>;
   footer: string;
 }
 
@@ -163,7 +163,12 @@ export const translations: Record<Locale, Strings> = {
       },
       {
         q: 'Can my HTML file use CSS, JavaScript, and images?',
-        a: 'Yes. Upload a single self-contained HTML file with inline CSS and JavaScript. External stylesheets, scripts, fonts, and images referenced by absolute URLs (for example from a CDN) work too.',
+        a: 'Yes. Put your CSS and JavaScript inline and embed images as inline SVG or data URLs. Newly published HTML runs in a sandbox that blocks external stylesheets, scripts, fonts, images, and network requests.',
+        preview: {
+          before: 'Before sharing, open the published URL in a private window or ',
+          link: 'a fresh online browser',
+          after: ' and try the interactions your readers will use.',
+        },
       },
       {
         q: 'What is the maximum file size?',
@@ -247,7 +252,12 @@ export const translations: Record<Locale, Strings> = {
       },
       {
         q: 'HTML 파일에서 CSS, JavaScript, 이미지를 쓸 수 있나요?',
-        a: '네. 인라인 CSS와 JavaScript가 포함된 단일 HTML 파일을 업로드하세요. CDN 등 절대 URL로 참조하는 외부 스타일시트, 스크립트, 폰트, 이미지도 잘 동작합니다.',
+        a: '네. CSS와 JavaScript는 HTML에 직접 넣고, 이미지는 인라인 SVG나 데이터 URL로 삽입하세요. 새로 게시한 HTML은 샌드박스에서 실행되며 외부 스타일시트, 스크립트, 글꼴, 이미지 및 네트워크 요청이 차단됩니다.',
+        preview: {
+          before: '공유하기 전에 게시된 URL을 시크릿 창이나 ',
+          link: '새 온라인 브라우저',
+          after: '에서 열어 독자가 사용할 기능을 확인하세요.',
+        },
       },
       {
         q: '파일 크기 제한은 얼마인가요?',
@@ -331,7 +341,12 @@ export const translations: Record<Locale, Strings> = {
       },
       {
         q: 'HTMLでCSS・JavaScript・画像は使えますか？',
-        a: 'はい。インラインのCSSとJavaScriptを含む単一のHTMLファイルをアップロードしてください。CDNなど絶対URLで参照する外部のスタイルシート、スクリプト、フォント、画像も動作します。',
+        a: 'はい。CSSとJavaScriptはHTMLに直接記述し、画像はインラインSVGまたはデータURLで埋め込んでください。新しく公開したHTMLはサンドボックスで動作し、外部のスタイルシート、スクリプト、フォント、画像、ネットワークリクエストはブロックされます。',
+        preview: {
+          before: '共有する前に、公開URLをプライベートウィンドウまたは',
+          link: '新しいオンラインブラウザー',
+          after: 'で開き、閲覧者が使う操作を試してください。',
+        },
       },
       {
         q: 'ファイルサイズの上限は？',
@@ -415,7 +430,12 @@ export const translations: Record<Locale, Strings> = {
       },
       {
         q: 'HTML 文件里可以用 CSS、JavaScript 和图片吗？',
-        a: '可以。上传包含内联 CSS 和 JavaScript 的单个 HTML 文件即可。通过绝对 URL（例如 CDN）引用的外部样式表、脚本、字体和图片也都能正常工作。',
+        a: '可以。请将 CSS 和 JavaScript 写在 HTML 内，并以内联 SVG 或数据 URL 嵌入图片。新发布的 HTML 在沙盒中运行，外部样式表、脚本、字体、图片和网络请求都会被拦截。',
+        preview: {
+          before: '分享前，可以在隐私窗口或',
+          link: '全新的在线浏览器',
+          after: '中打开发布后的网址，试一遍读者会用到的交互。',
+        },
       },
       {
         q: '文件大小限制是多少？',
@@ -499,7 +519,12 @@ export const translations: Record<Locale, Strings> = {
       },
       {
         q: '¿Mi HTML puede usar CSS, JavaScript e imágenes?',
-        a: 'Sí. Sube un único archivo HTML autocontenido con CSS y JavaScript en línea. También funcionan hojas de estilo, scripts, fuentes e imágenes externas referenciadas por URL absoluta (por ejemplo desde un CDN).',
+        a: 'Sí. Incluye el CSS y el JavaScript en el HTML e incrusta las imágenes como SVG en línea o URL de datos. Los archivos HTML recién publicados se ejecutan en un entorno aislado que bloquea las hojas de estilo, los scripts, las fuentes, las imágenes externas y las solicitudes de red.',
+        preview: {
+          before: 'Antes de compartir, abre la URL publicada en una ventana privada o en ',
+          link: 'un navegador en línea nuevo',
+          after: ' y prueba las interacciones que usarán tus lectores.',
+        },
       },
       {
         q: '¿Cuál es el tamaño máximo de archivo?',
@@ -583,7 +608,12 @@ export const translations: Record<Locale, Strings> = {
       },
       {
         q: 'Mon HTML peut-il utiliser CSS, JavaScript et des images ?',
-        a: 'Oui. Envoyez un fichier HTML autonome avec CSS et JavaScript en ligne. Les feuilles de style, scripts, polices et images externes référencés par URL absolue (par exemple depuis un CDN) fonctionnent aussi.',
+        a: 'Oui. Intégrez le CSS et le JavaScript au fichier HTML et incorporez les images sous forme de SVG en ligne ou d’URL de données. Les fichiers HTML nouvellement publiés s’exécutent dans un bac à sable qui bloque les feuilles de style, scripts, polices et images externes ainsi que les requêtes réseau.',
+        preview: {
+          before: 'Avant de partager, ouvrez l’URL publiée dans une fenêtre privée ou dans ',
+          link: 'un navigateur en ligne vierge',
+          after: ' et essayez les interactions que vos lecteurs utiliseront.',
+        },
       },
       {
         q: 'Quelle est la taille maximale de fichier ?',
@@ -667,7 +697,12 @@ export const translations: Record<Locale, Strings> = {
       },
       {
         q: 'Kann meine HTML-Datei CSS, JavaScript und Bilder nutzen?',
-        a: 'Ja. Lade eine einzelne, in sich geschlossene HTML-Datei mit Inline-CSS und -JavaScript hoch. Externe Stylesheets, Skripte, Schriften und Bilder über absolute URLs (z. B. von einem CDN) funktionieren ebenfalls.',
+        a: 'Ja. Bette CSS und JavaScript direkt in die HTML-Datei ein und verwende Inline-SVG oder Daten-URLs für Bilder. Neu veröffentlichte HTML-Dateien laufen in einer Sandbox, die externe Stylesheets, Skripte, Schriften, Bilder und Netzwerkanfragen blockiert.',
+        preview: {
+          before: 'Öffne die veröffentlichte URL vor dem Teilen in einem privaten Fenster oder in ',
+          link: 'einem frischen Online-Browser',
+          after: ' und teste die Interaktionen, die deine Leser verwenden werden.',
+        },
       },
       {
         q: 'Wie groß darf die Datei sein?',
